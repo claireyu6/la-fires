@@ -1,0 +1,1 @@
+{"terciles":["Lower income","Middle income","Higher income"],"fires":{"Eaton":{"homes":6110,"p":0.13,"share":[0.4461,0.4135,0.3661],"lo":[0.3781,0.3792,0.2973],"hi":[0.5065,0.4573,0.4258],"county":[0.4544,0.4538,0.3986]},"Palisades":{"homes":5554,"p":0.85,"share":[0.4942,0.4494,0.4756],"lo":[0.355,0.2942,0.3832],"hi":[0.6506,0.6123,0.5835],"county":[null,null,null]}}}
