@@ -178,3 +178,33 @@ body.theme-dark h2 { color: #F5F5F5; }
               vertical-align: -1px; margin: 0 0.3rem 0 0.9rem; }
 .auc-key .k.on { background: #2E3035; border-color: #2E3035; }
 .place-caption:not(:empty) { background: rgba(46, 48, 53, 0.85); padding: 0.25rem 0.5rem; border-radius: 3px; text-shadow: none; }
+
+/* ---------------------------------------------------------------- pull quotes (news sources) */
+.pull-quote {
+  max-width: 760px;
+  margin: 4.5rem auto;
+  padding: 1.6rem 0 1.4rem;
+  border-top: 3px solid var(--red);
+  border-bottom: 1px solid var(--gray);
+}
+.pull-quote p:first-child {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.35rem, 2.6vw, 1.9rem);
+  line-height: 1.38;
+  font-style: italic;
+  color: var(--charcoal);
+  margin-bottom: 1rem;
+}
+.pull-quote .pq-source {
+  display: block;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  color: #6b6d72;
+}
+.pull-quote .pq-source a { color: var(--red); }
+/* when a neighboring section has turned the page charcoal, the quote switches to light text */
+.pull-quote p:first-child, .pull-quote .pq-source { transition: color 0.6s ease; }
+body.theme-dark .pull-quote p:first-child { color: #F5F5F5; }
+body.theme-dark .pull-quote .pq-source { color: var(--gray); }
+body.theme-dark .pull-quote .pq-source a { color: #F08A8E; }

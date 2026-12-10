@@ -61,12 +61,12 @@ ul.task-list li input[type="checkbox"] {
 <main class="content column-page" id="quarto-document-content" tabindex="-1">
       <style>
         :root {
-          --cr-narrative-font-size: 1.15rem;
+          --cr-section-background-color: #F3F2F0;
 --cr-narrative-background-color-sidebar: #F3F2F0;
 --cr-narrative-background-color-overlay: #2E3035EE;
---cr-section-background-color: #F3F2F0;
 --cr-narrative-text-color-overlay: #F5F5F5;
 --cr-narrative-text-color-sidebar: #2E3035;
+--cr-narrative-font-size: 1.15rem;
         }
       </style>
     
@@ -110,7 +110,7 @@ ul.task-list li input[type="checkbox"] {
     <div class="place-caption"></div>
   </div>
   <div class="lots-card" style="top: 60vh"><p>Pre-fire: W Mendocino St is part of a developed neighborhood, with a myriad of trees and homes.</p></div>
-  <div class="lots-card" style="top: 230vh">Post-fire: All that is left on the street is barren, exposed land.</div>
+  <div class="lots-card" style="top: 230vh">Post-fire: All that's left on the street is barren, exposed land.</div>
   <div class="lots-card" style="top: 380vh">From space, on August 5, 2025, the block looks like an array of bare, cleared lots.</div>
   <div class="lots-card" style="top: 600vh">Zooming out further, we can see this effect in the full extent of both fires' burn scars.</div>
 </div>
@@ -168,7 +168,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="trigger new-trigger" data-focus-on="cr-lot2">
 <div class="narrative">
-<p>Another lot, Lot A, which has not been destroyed by the fire yet, sees its brightness in the same band track that of the unburned lot.</p>
+<p>Another lot, Lot A, which hasn’t been destroyed by the fire yet, sees its brightness in the same band track that of the unburned lot.</p>
 </div>
 </div>
 <div class="trigger new-trigger" data-focus-on="cr-lot3">
@@ -198,6 +198,10 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </div>
+</div>
+<div class="pull-quote">
+<p>“Gone was any chance — however slim or non-existent — of stumbling across a missing ring, a yellowed family photo, a scrap of quilt.”</p>
+<p><span class="pq-source">Josie Huang, on her Altadena lot being cleared, <a href="https://laist.com/news/essays/eaton-fire-lot-cleared-altadena-mileston-fire-recovery">LAist, 2025</a></span></p>
 </div>
 <div id="lots-scroller" data-src="data/lots.json" role="img" aria-label="Unit chart with one square per burned 30 meter pixel, 4,472 in Eaton and 3,916 in the Palisades, grouped by neighborhood income. Squares turn from red (debris) to gray (cleared) month by month from January 2025 to November 2026. By November 2026, 91 percent of Eaton and 78 percent of Palisades pixels are cleared.">
   <div class="lots-sticky">
@@ -274,7 +278,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <p>Eaton cleared faster than the Palisades, as half of its destroyed pixels were cleared within 4 months, versus 6 in the Palisades, and by November 2026, 91 percent were cleared versus 78 percent. Most Eaton owners used the government cleanup program (91 percent), compared with two-thirds in the Palisades, where more than a quarter cleared privately. But that still doesn’t explain the gap. Even within the government program, Palisades’ lots took longer (median 7 months) than Eaton’s (4). Terrain, access, the fires’ size, or how cleanup crews were phased could all potentially contribute. I didn’t test these, so this remains an open question. Because the two fires differ in so many ways, this comparison isn’t a test of income, which is why my income comparisons are restricted within each fire.</p>
-<p>Satellite methods can follow rebuilding over years (Schmidt et al., 2025). But how might we be able to attribute differing rates of recovery? Neighborhood income levels might give us some insight. Built-environment disparities grow during recovery from extreme weather (Huang et al., 2025), recovery after Australia’s Black Summer fires was measured with satellite nightlights (Akter, 2023), and in California, homes in disadvantaged communities had 28% fewer roof renewals, with a smaller post-wildfire increase (+7% vs.&nbsp;+17%; Reining et al., 2025). Rebuilt homes also have to meet current wildfire building codes that many older homes did not, which elevates rebuilding costs.</p>
+<p>Satellite methods can follow rebuilding over years (Schmidt et al., 2025). But how might we be able to attribute differing rates of recovery? Neighborhood income levels might give us some insight. Built-environment disparities grow during recovery from extreme weather (Huang et al., 2025), recovery after Australia’s Black Summer fires was measured with satellite nightlights (Akter, 2023), and in California, homes in disadvantaged communities had 28% fewer roof renewals, with a smaller post-wildfire increase (+7% vs.&nbsp;+17%; Reining et al., 2025). Rebuilt homes also have to meet current wildfire building codes that many older homes didn’t, which elevates rebuilding costs.</p>
 <div class="cr-section cr-column-screen sidebar-left">
 <div class="narrative-col">
 <div class="trigger new-trigger" data-focus-on="cr-income-map">
@@ -305,7 +309,7 @@ ul.task-list li input[type="checkbox"] {
   <div class="lots-card" style="top: 200vh">By Month 7 (August 2025), the median clearance times of just a few months have passed for both fires.</div>
   <div class="lots-card" style="top: 380vh">The clearance curves flatten out by May 2026.</div>
 </div>
-<p>Besides clearance, what about rebuilding? Although 30-m resolution could not detect newly built homes (with one house taking up only one-fifth of a pixel), 10-m resolution is able to see where rebuilding occurs post-fires. A random forest model using 10-m Sentinel-2 data, tested on whole block groups it never saw in training (6,574 lots with Los Angeles County records). The model gives an AUC of 0.90, while on pre-fire images the AUC is only 0.56, so it reads the new construction, not inherent neighborhood characteristics.</p>
+<p>Besides clearance, what about rebuilding? Although 30-m resolution couldn’t detect newly built homes (with one house taking up only one-fifth of a pixel), 10-m resolution is able to see where rebuilding occurs post-fires. A random forest model using 10-m Sentinel-2 data, tested on whole block groups it never saw in training (6,574 lots with Los Angeles County records). The model gives an AUC of 0.90, while on pre-fire images the AUC is only 0.56, so it reads the new construction, not inherent neighborhood characteristics.</p>
 <p>The Area Under the Curve (AUC) represents the chance that, for a random pair of destroyed homes where Los Angeles County records list one as rebuilding and the other as not, the model gives the rebuilding one the higher score. An AUC of 0.5 would be equivalent to a coin flip, and 1 always correct.</p>
 <div id="auc-panel" data-src="data/auc.json">
   <div class="auc-chart"></div>
@@ -322,11 +326,15 @@ ul.task-list li input[type="checkbox"] {
     </div>
   </div>
   <div class="lots-card" style="top: 60vh">Proportions of lots rebuilding or already rebuilt by income tercile, within both fires.</div>
-  <div class="lots-card" style="top: 250vh">For Altadena, there is no significant gap between higher- and lower- income terciles measured by the shares of rebuilding or rebuilt lots.</div>
+  <div class="lots-card" style="top: 250vh">For Altadena, there's no significant gap between higher- and lower- income terciles measured by the shares of rebuilding or rebuilt lots.</div>
   <div class="lots-card" style="top: 430vh">For 6,110 homes, p = 0.13, indicating no significant difference between income terciles. The Eaton Fire rebuilding seen by satellite data matches Los Angeles County records (indicated by the solid black lines).</div>
   <div class="lots-card" style="top: 600vh">Palisades shows even less of an income gap in rebuilding, with p = 0.85, suggesting no evidence of a significant difference between income terciles.</div>
 </div>
-<p>Who rebuilds first? So far, not the richest, at least for clearance. Rates for opt-out of government clearance don’t differ by income either. The data shows that recovery has had no significant difference by income for both the Eaton and Palisades fires. Furthermore, 10-m resolution shows which lots are rebuilding, but not when they rebuild. Dating this would need sharper imagery or permit data. If clearance really does not differ by income, a government-run cleanup can successfully keep the first step of recovery similar across incomes. If an income-based construction gap does appear later, support should shift to rebuilding, where owners must finance new homes.</p>
+<p>Who rebuilds first? So far, not the richest, at least for clearance. Rates for opt-out of government clearance don’t differ by income either. The data shows that recovery has had no significant difference by income for both the Eaton and Palisades fires. Furthermore, 10-m resolution shows which lots are rebuilding, but not when they rebuild. Dating this would need sharper imagery or permit data. If clearance really doesn’t differ by income, a government-run cleanup can successfully keep the first step of recovery similar across incomes. If an income-based construction gap does appear later, support should shift to rebuilding, where owners must finance new homes.</p>
+<div class="pull-quote">
+<p>“Some neighbors who can’t afford to rebuild, or don’t want the stress, have listed their lots for sale. Although the block is now clear of fire debris, about two-thirds of the lots are still empty one year later.”</p>
+<p><span class="pq-source">Kirk Siegler, one year after the fires, <a href="https://www.kpbs.org/news/national/2026/01/07/one-year-into-an-uneven-recovery-l-a-s-fire-survivors-mark-a-somber-milestone">NPR, 2026</a></span></p>
+</div>
 <section id="limitations" class="level2">
 <h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
 <ul>
@@ -361,10 +369,12 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li>Akter, S. (2023). Australia’s Black Summer wildfires recovery: A difference-in-differences analysis using nightlights. <em>Global Environmental Change, 83</em>, 102743. https://doi.org/10.1016/j.gloenvcha.2023.102743</li>
 <li>Gorelick, N., Hancher, M., Dixon, M., Ilyushchenko, S., Thau, D., &amp; Moore, R. (2017). Google Earth Engine: Planetary-scale geospatial analysis for everyone. <em>Remote Sensing of Environment, 202</em>, 18-27. https://doi.org/10.1016/j.rse.2017.06.031</li>
+<li>Huang, J. (2025, May 25). A quietly defining milestone: Watching my Altadena lot cleared post-Eaton Fire. <em>LAist</em>. https://laist.com/news/essays/eaton-fire-lot-cleared-altadena-mileston-fire-recovery</li>
 <li>Huang, T., Zanocco, C., Wang, Z., Hwang, J., &amp; Rajagopal, R. (2025). Built environment disparities are amplified during extreme weather recovery. <em>Nature, 648</em>(8093), 349-356. https://doi.org/10.1038/s41586-025-09804-3</li>
 <li>NASA Scientific Visualization Studio. (2025). <em>Overview maps of 2025 Los Angeles fires</em>. https://svs.gsfc.nasa.gov/5568/</li>
 <li>Reining, S., Wussow, M., Zanocco, C., &amp; Neumann, D. (2025). Roof renewal disparities widen the equity gap in residential wildfire protection. <em>Nature Communications, 16</em>, 463. https://doi.org/10.1038/s41467-024-55705-w</li>
 <li>Schmidt, A., Ellsworth, L., Tilt, J., Thiel, A., &amp; Hiner, N. (2025). Long-term tracking of recovery of built infrastructure after wildfires with deep network topologies. <em>Neural Computing and Applications, 37</em>(14), 8465-8477. https://doi.org/10.1007/s00521-025-11003-0</li>
+<li>Siegler, K. (2026, January 7). One year into an uneven recovery, L.A.’s fire survivors mark a somber milestone. <em>NPR</em>, via <em>KPBS</em>. https://www.kpbs.org/news/national/2026/01/07/one-year-into-an-uneven-recovery-l-a-s-fire-survivors-mark-a-somber-milestone</li>
 </ul>
 </section>
 
