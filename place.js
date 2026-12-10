@@ -142,8 +142,11 @@
     d0El.style.opacity = clamp((0.6 - w) / 0.3);
     d1El.style.opacity = clamp((w - 0.4) / 0.3);
     const photoCap = `Aerial photo of the same block, ${fmtDate(data.aerial.date)}. Esri World Imagery Wayback (Esri, Vantor, Earthstar Geographics, GIS User Community).`;
+    // once the camera pulls back, two sources with two dates are on screen at once, so name both
+    const zoomCap = `Center: aerial photos, ${fmtMonth(data.aerial.date)} (Esri World Imagery Wayback; Esri, Vantor, Earthstar Geographics, GIS User Community). ` +
+      `Surroundings: Copernicus Sentinel-2 satellite images, January-February 2025, just after the fires (via Google Earth Engine).`;
     capEl.textContent = f < 0.5 ? "Illustration" + (scroller.dataset.drawn ? `: ${scroller.dataset.drawn}` : "")
-      : k < 0.5 ? photoCap : "Copernicus Sentinel-2, Jan-Feb 2025 (via Google Earth Engine); Esri World Imagery Wayback (Esri, Vantor, Earthstar Geographics, GIS User Community).";
+      : k < 0.05 ? photoCap : zoomCap;
     if (data.stand_in) {                               // reminder until the street is chosen
       ctx.font = "700 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
       const t = narrow ? "STAND-IN STREET (make_place.py)" : "STAND-IN LOCATION: set STREET_LONLAT in make_place.py";

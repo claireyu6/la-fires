@@ -61,12 +61,12 @@ ul.task-list li input[type="checkbox"] {
 <main class="content column-page" id="quarto-document-content" tabindex="-1">
       <style>
         :root {
-          --cr-narrative-font-size: 1.15rem;
---cr-narrative-text-color-sidebar: #2E3035;
---cr-narrative-background-color-overlay: #2E3035EE;
---cr-section-background-color: #F3F2F0;
---cr-narrative-text-color-overlay: #F5F5F5;
+          --cr-narrative-text-color-sidebar: #2E3035;
 --cr-narrative-background-color-sidebar: #F3F2F0;
+--cr-narrative-font-size: 1.15rem;
+--cr-narrative-text-color-overlay: #F5F5F5;
+--cr-section-background-color: #F3F2F0;
+--cr-narrative-background-color-overlay: #2E3035EE;
         }
       </style>
     
@@ -307,7 +307,7 @@ ul.task-list li input[type="checkbox"] {
   </div>
   <div class="lots-card" style="top: 50vh">Clearance by income tercile, starting from January 2025.</div>
   <div class="lots-card" style="top: 200vh">By August 2025 (seven months after the fires), the median clearance times have passed for both fires.</div>
-  <div class="lots-card" style="top: 380vh">The clearance curves flatten out by May 2026. No significant income differences were found, with p = 0.47 (Eaton) and p = 0.20 (Palisades).</div>
+  <div class="lots-card" style="top: 380vh">The clearance curves flatten out by May 2026. No significant income differences were found, with p = 0.47 for Eaton. In the Palisades, the middle tercile lags (63%), but with only 24 block groups, the difference isn't statistically significant (p = 0.20).</div>
 </div>
 <p>Besides clearance, what about rebuilding? Although 30-m resolution couldn’t detect newly built homes (with one house taking up only one-fifth of a pixel), 10-m resolution is able to see where rebuilding occurs post-fires. I trained a random forest model on 10-m Sentinel-2 data and tested it on whole block groups it never saw in training (6,574 lots in the Eaton Fire with Los Angeles County records). The model gives an AUC of 0.90, while on pre-fire images the AUC is only 0.56, so it mostly picks up new construction, instead of features the neighborhoods already had before the fire.</p>
 <p>The Area Under the Curve (AUC) represents the chance that, for a random pair of destroyed homes where Los Angeles County records list one as rebuilding and the other as not, the model gives the rebuilding one the higher score. An AUC of 0.5 would be equivalent to a coin flip, and 1.0 means always correct.</p>
@@ -330,7 +330,7 @@ ul.task-list li input[type="checkbox"] {
   <div class="lots-card" style="top: 430vh">For 6,110 homes, p = 0.13, indicating no significant difference between income terciles. The Eaton Fire rebuilding seen by satellite data matches Los Angeles County records (indicated by the solid black lines).</div>
   <div class="lots-card" style="top: 600vh">Palisades shows even less of an income gap in rebuilding, with p = 0.85, meaning no evidence of a significant difference between income terciles.</div>
 </div>
-<p>Who rebuilds first? So far, no statistically significant income gap shows that no group is clearly ahead, at least for clearance and early rebuilding. Rates of owners who opted out of government clearance don’t differ by income either (p = 0.67 Eaton, p = 0.64 Palisades). However, 10-m resolution shows which lots are rebuilding, but not when they rebuild. Dating this would need sharper imagery or permit data. If clearance really doesn’t differ by income, this suggests a government-run cleanup may help keep the first step of recovery similar across incomes. If an income-based construction gap does appear later, support should shift to rebuilding, where owners must finance new homes.</p>
+<p>Who rebuilds first? So far, no income group is clearly ahead: I found no statistically significant income gap in clearance or early rebuilding. Rates of owners who opted out of government clearance don’t differ by income either (p = 0.67 Eaton, p = 0.64 Palisades). One caveat to note: 10-m resolution shows which lots are rebuilding, but not when they rebuild. Dating this would need sharper imagery or permit data. If clearance really doesn’t differ by income, this suggests a government-run cleanup may help keep the first step of recovery similar across incomes. If an income-based construction gap does appear later, support should shift to rebuilding, where owners must finance new homes.</p>
 <div class="pull-quote">
 <p>“Although the block is now clear of fire debris, about two-thirds of the lots are still empty one year later.”</p>
 <p><span class="pq-source">Kirk Siegler, one year after the fires, <a href="https://www.kpbs.org/news/national/2026/01/07/one-year-into-an-uneven-recovery-l-a-s-fire-survivors-mark-a-somber-milestone">NPR, 2026</a></span></p>
@@ -342,6 +342,7 @@ ul.task-list li input[type="checkbox"] {
 <li>Short record: 22 months after the fires occurred; few homes are finished right now</li>
 <li>Income data: block-group estimates have wide error; Eaton’s “lower” tercile is $69-112k</li>
 <li>Palisades sample size: 24 block groups limits statistical power</li>
+<li>Rebuilding model: validated only in Eaton; Palisades estimates are unvalidated</li>
 </ul>
 </section>
 <section id="background-information-data-and-methods" class="level2">
