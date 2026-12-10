@@ -23,17 +23,17 @@
     const narrow = box.clientWidth < 560;
     const cell = narrow ? Math.min(20, Math.floor((box.clientWidth - 4) / 10)) : 17, gap = narrow ? 28 : 70, top = 58;
     const gw = cell * 10;
-    const W = narrow ? gw : gw * 2 + gap, H = narrow ? top * 2 + gw * 2 + 40 : top + gw + 10;
+    const W = narrow ? gw : gw * 2 + gap, H = narrow ? top * 2 + gw * 2 + 56 + 24 : top + gw + 24;
     const svg = el("svg", { viewBox: `0 0 ${W + 2} ${H}`, width: "100%", style: `max-width:${(W + 2) * 1.6}px`,
                             role: "img", "aria-label": `Two grids of 100 pairs of homes. Pre-fire images only: ${Math.round(d.pre * 100)} of 100 pairs ranked correctly. 2026 images: ${Math.round(d.post * 100)} of 100. A coin flip would get 50.` });
     const dots = [];
     grids.forEach((g, gi) => {
-      const ox = narrow ? 1 : gi * (gw + gap) + 1, oy = narrow ? gi * (top + gw + 40) : 0;
+      const ox = narrow ? 1 : gi * (gw + gap) + 1, oy = narrow ? gi * (top + gw + 56) : 0;
       const n = Math.round(g.auc * 100);
       const t1 = el("text", { x: ox, y: oy + 18, class: "auc-label" }, svg); t1.textContent = g.label;
       const t2 = el("text", { x: ox, y: oy + 44, class: "auc-num" }, svg);
       t2.textContent = `${n} of 100`;
-      const t3 = el("text", { x: ox + gw, y: oy + 18, class: "auc-sub", "text-anchor": "end" }, svg);
+      const t3 = el("text", { x: ox, y: oy + top + gw + 18, class: "auc-sub" }, svg);   // under the grid: never collides
       t3.textContent = `AUC ${g.auc.toFixed(2)}`;
       for (let i = 0; i < 100; i++) {
         const c = el("circle", { cx: ox + (i % 10) * cell + cell / 2, cy: oy + top + Math.floor(i / 10) * cell + cell / 2,
