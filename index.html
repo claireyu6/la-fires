@@ -62,10 +62,10 @@ ul.task-list li input[type="checkbox"] {
       <style>
         :root {
           --cr-narrative-text-color-overlay: #F5F5F5;
+--cr-narrative-background-color-sidebar: #F3F2F0;
+--cr-narrative-background-color-overlay: #2E3035EE;
 --cr-section-background-color: #F3F2F0;
 --cr-narrative-font-size: 1.15rem;
---cr-narrative-background-color-overlay: #2E3035EE;
---cr-narrative-background-color-sidebar: #F3F2F0;
 --cr-narrative-text-color-sidebar: #2E3035;
         }
       </style>
@@ -120,11 +120,11 @@ ul.task-list li input[type="checkbox"] {
     <div class="intro-clock"></div>
     <div class="intro-note">Fire spread from NASA VIIRS satellite fire detections (375 m): each spot turns on when a satellite first saw fire there. Satellites pass about every 12 hours, so growth between passes is filled in from the area already burning. Points of origin and perimeters: NIFC WFIGS. Background: Esri World Shaded Relief (c) Esri.</div>
   </div>
-  <div class="lots-card" style="top: 50vh">The Palisades Fire's point of origin is about to ignite at 10:30 AM on Tuesday, January 7, 2025.</div>
+  <div class="lots-card" style="top: 50vh">The Palisades Fire's point of origin ignites at 10:30 AM on Tuesday, January 7, 2025.</div>
   <div class="lots-card" style="top: 300vh">By 10:50 AM the next day, both fires are burning. The Eaton Fire, discovered at 6:18 PM the previous evening, has spread into Altadena overnight.</div>
   <div class="lots-card" style="top: 600vh">At 7:30 AM on Saturday, January 11, 2025, the Eaton and Palisades fires are almost finished, cumulatively burning 14,021 and 23,448 acres, respectively.</div>
 </div>
-<div class="question-beat dark-section"><p>Who rebuilds first, and who rebuilds faster?</p></div>
+<div class="question-beat dark-section"><p>Who rebuilds first?</p></div>
 <p>The January 2025 Eaton and Palisades Fires in Los Angeles County together caused severe damage to more than 16,000 homes and businesses, burning into heavily populated neighborhoods (NASA SVS, 2025). The two burn areas differ greatly. Altadena, hit by the Eaton Fire, is a historically Black community with high homeownership. Meanwhile, Pacific Palisades is one of the wealthiest neighborhoods in the region.</p>
 <div class="cr-section dark-section cr-column-screen overlay-center">
 <div class="narrative-col">
@@ -214,7 +214,7 @@ ul.task-list li input[type="checkbox"] {
   </div>
   <div class="lots-card" style="top: 60vh">Both fires have just occurred, with no lots cleared at all.</div>
   <div class="lots-card" style="top: 250vh">By September 2025, more than half of the destroyed-home pixels in both fires are cleared.</div>
-  <div class="lots-card" style="top: 450vh">By May 2026, over 70 percent of burned 30-m pixels for the two fires are cleared out.</div>
+  <div class="lots-card" style="top: 450vh">By May 2026, 88 percent and 72 percent of burned 30-m pixels for Eaton and Palisades, respectively are cleared out.</div>
 </div>
 <p>For both fires, the share of cleared lots over time progressed differently, as seen from satellite data.</p>
 <div class="cr-section cr-column-screen overlay-center">
@@ -231,12 +231,12 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="trigger new-trigger" data-focus-on="cr-jun25">
 <div class="narrative">
-<p>By June 2025, the majority of Eaton Fire’s destroyed-home pixels are cleared. Only less than half of those for the Palisades Fire are cleared as well.</p>
+<p>By June 2025, the majority of Eaton Fire’s destroyed-home pixels are cleared. Less than half of those for the Palisades Fire are cleared as well.</p>
 </div>
 </div>
 <div class="trigger new-trigger" data-focus-on="cr-sep25">
 <div class="narrative">
-<p>In the next few months, 14 percentage points more of the Eaton Fire’s destroyed-home pixels are cleared out. The destroyed-home pixels in the Palisades Fire see 18 more percentage points of the lots cleared in this time period, although the total share of cleared lots stays below 60 percent.</p>
+<p>In the next few months, 14 percentage points more of the Eaton Fire’s destroyed-home pixels are cleared out. The destroyed-home pixels in the Palisades Fire see 17 more percentage points of the lots cleared in this time period, although the total share of cleared lots stays below 60 percent.</p>
 </div>
 </div>
 <div class="trigger new-trigger" data-focus-on="cr-jan26">
@@ -304,7 +304,7 @@ ul.task-list li input[type="checkbox"] {
   <div class="lots-card" style="top: 200vh">By Month 7 (August 2025), the median clearance times of just a few months have passed for both fires.</div>
   <div class="lots-card" style="top: 380vh">The clearance curves flatten out by May 2026.</div>
 </div>
-<p>Besides clearance, what about rebuilding? Although 30-m resolution could not detect newly built homes (with one house taking up only one-fifth of a pixel), 10-m resolution is able to see where rebuilding occurs post-fires. A random forest model using 10-m Sentinel-2 data, tested on whole block groups it never saw in training (6,574 lots with Los Angeles County records). The model gives an AUC of 0.90, while on pre-fire images the AUC is only 0.56, so it reads the new construction, not inherent neigborhood characteristics.</p>
+<p>Besides clearance, what about rebuilding? Although 30-m resolution could not detect newly built homes (with one house taking up only one-fifth of a pixel), 10-m resolution is able to see where rebuilding occurs post-fires. A random forest model using 10-m Sentinel-2 data, tested on whole block groups it never saw in training (6,574 lots with Los Angeles County records). The model gives an AUC of 0.90, while on pre-fire images the AUC is only 0.56, so it reads the new construction, not inherent neighborhood characteristics.</p>
 <p>The Area Under the Curve (AUC) represents the chance that, for a random pair of destroyed homes where Los Angeles County records list one as rebuilding and the other as not, the model gives the rebuilding one the higher score. An AUC of 0.5 would be equivalent to a coin flip, and 1 always correct.</p>
 <div id="auc-panel" data-src="data/auc.json">
   <div class="auc-chart"></div>
@@ -325,7 +325,7 @@ ul.task-list li input[type="checkbox"] {
   <div class="lots-card" style="top: 430vh">For 6,110 homes, p = 0.13, indicating no significant difference between income terciles. The Eaton Fire rebuilding seen by satellite data matches Los Angeles County records (indicated by the solid black lines).</div>
   <div class="lots-card" style="top: 600vh">Palisades shows even less of an income gap in rebuilding, with p = 0.85, suggesting no evidence of a significant difference between income terciles.</div>
 </div>
-<p>The data shows that recovery has had no significant difference by income for both the Eaton and Palisades fires. Furthermore, 10-m resolution shows which lots are rebuilding, but not when they rebuild. Dating this would need sharper imagery or permit data. If no significant difference in clearance is true, a government-run cleanup can successfully keep the first step of recovery similar across incomes. If an income-based construction gap does appear later, support should shift to rebuilding, where owners must finance new homes.</p>
+<p>The data shows that recovery has had no significant difference by income for both the Eaton and Palisades fires. Furthermore, 10-m resolution shows which lots are rebuilding, but not when they rebuild. Dating this would need sharper imagery or permit data. If clearance really does not differ by income, a government-run cleanup can successfully keep the first step of recovery similar across incomes. If an income-based construction gap does appear later, support should shift to rebuilding, where owners must finance new homes.</p>
 <section id="background-information-data-and-methods" class="level2">
 <h2 class="anchored" data-anchor-id="background-information-data-and-methods">Background information, data, and methods</h2>
 <p>For more details on background, data, methods, see this link to the project proposal: https://docs.google.com/document/d/1usCwXAD9RsmV-UuQUFLKQOM0JT56SQQzbGa4o0a6bzo/edit?usp=sharing</p>
